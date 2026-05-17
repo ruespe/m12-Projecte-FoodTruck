@@ -1,0 +1,213 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --breakpoint-xs: 430px;
+
+    --font-sans:
+        Instrument Sans, ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-brand: var(--brand);
+    --color-brand-foreground: var(--brand-foreground);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar-background);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+@layer utilities {
+    body,
+    html {
+        --font-sans:
+            'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+            'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+            'Noto Color Emoji';
+    }
+}
+
+:root {
+    /* ── Warm gray remap ──────────────────────────────────────────────────
+       All bg-gray-*, text-gray-*, border-gray-* utilities resolve to these
+       custom properties in Tailwind v4, so overriding them here applies the
+       warm palette across every component without touching any .vue file.  */
+    --color-gray-50:  hsl(33 30% 98%);    /* near-white warm background     */
+    --color-gray-100: hsl(30 20% 95%);    /* page background (AdminLayout)  */
+    --color-gray-200: hsl(30 15% 90%);    /* borders, dividers              */
+    --color-gray-300: hsl(30 12% 83%);    /* stronger borders               */
+    --color-gray-400: hsl(30 8% 64%);     /* placeholder text               */
+    --color-gray-500: hsl(30 6% 46%);     /* secondary text                 */
+    --color-gray-600: hsl(30 8% 34%);     /* body text                      */
+    --color-gray-700: hsl(30 10% 22%);    /* dark text                      */
+    --color-gray-800: hsl(30 10% 14%);    /* darker text                    */
+    --color-gray-900: hsl(30 10% 10%);    /* foreground / headings          */
+    --color-gray-950: hsl(30 12% 6%);     /* darkest                        */
+
+    /* ── Warm minimal light mode + brand orange ────────────────────────── */
+    --background: hsl(33 30% 99%);
+    --foreground: hsl(30 10% 10%);
+    --card: hsl(0 0% 100%);
+    --card-foreground: hsl(30 10% 10%);
+    --popover: hsl(0 0% 100%);
+    --popover-foreground: hsl(30 10% 10%);
+    --primary: hsl(30 10% 10%);
+    --primary-foreground: hsl(0 0% 100%);
+    --secondary: hsl(30 10% 96%);
+    --secondary-foreground: hsl(30 10% 20%);
+    --muted: hsl(30 10% 96%);
+    --muted-foreground: hsl(30 5% 45%);
+    --accent: hsl(30 10% 96%);
+    --accent-foreground: hsl(30 10% 20%);
+    --destructive: hsl(0 84.2% 60.2%);
+    --destructive-foreground: hsl(0 0% 98%);
+    --border: hsl(30 10% 90%);
+    --input: hsl(30 10% 90%);
+    --ring: hsl(25 95% 53%);
+    --brand: hsl(25 95% 53%);
+    --brand-foreground: hsl(0 0% 100%);
+    --chart-1: hsl(25 95% 53%);
+    --chart-2: hsl(173 58% 39%);
+    --chart-3: hsl(197 37% 24%);
+    --chart-4: hsl(43 74% 66%);
+    --chart-5: hsl(27 87% 67%);
+    --radius: 0.5rem;
+    --sidebar-background: hsl(33 30% 98%);
+    --sidebar-foreground: hsl(30 10% 20%);
+    --sidebar-primary: hsl(30 10% 10%);
+    --sidebar-primary-foreground: hsl(0 0% 100%);
+    --sidebar-accent: hsl(30 10% 94%);
+    --sidebar-accent-foreground: hsl(30 10% 20%);
+    --sidebar-border: hsl(30 10% 90%);
+    --sidebar-ring: hsl(25 95% 53%);
+    --sidebar: hsl(33 30% 98%);
+}
+
+.dark {
+    /* ── Steam palette – slate color remap ──────────────────────────────────
+       Tailwind v4 dark:bg-slate-*, dark:text-slate-* etc. all resolve to
+       these CSS custom properties, so every existing component inherits the
+       Steam look automatically without touching any .vue file.            */
+    --color-slate-950: #171a21;   /* darkest  – header / top nav          */
+    --color-slate-900: #1b2838;   /* page background                      */
+    --color-slate-800: #1e2d3d;   /* cards & panels                       */
+    --color-slate-700: #2a475e;   /* borders, dividers, hover             */
+    --color-slate-600: #3a5d74;   /* subtle borders                       */
+    --color-slate-500: #7a9db5;   /* placeholder / disabled text          */
+    --color-slate-400: #c7d5e0;   /* secondary text (Steam body text)     */
+    --color-slate-300: #d8e5ee;   /* light text                           */
+    --color-slate-200: #e8f0f5;   /* very light surfaces                  */
+    --color-slate-100: #f2f7fa;   /* near-white surfaces                  */
+    --color-slate-50:  #f5f9fc;   /* lightest                             */
+
+    /* ── Design tokens (shadcn / custom components) ─────────────────────── */
+    --background: #1b2838;
+    --foreground: #c7d5e0;
+    --card: #1e2d3d;
+    --card-foreground: #c7d5e0;
+    --popover: #1e2d3d;
+    --popover-foreground: #c7d5e0;
+    --primary: #f59e0b;
+    --primary-foreground: #1b2838;
+    --secondary: #2a475e;
+    --secondary-foreground: #c7d5e0;
+    --muted: #1e2d3d;
+    --muted-foreground: #7a9db5;
+    --accent: #2a475e;
+    --accent-foreground: #c7d5e0;
+    --destructive: hsl(0 84% 60%);
+    --destructive-foreground: hsl(0 0% 98%);
+    --border: #2a475e;
+    --input: #2a475e;
+    --ring: #f59e0b;
+    --chart-1: #f59e0b;
+    --chart-2: hsl(160 60% 45%);
+    --chart-3: hsl(30 80% 55%);
+    --chart-4: hsl(280 65% 60%);
+    --chart-5: hsl(340 75% 55%);
+    --sidebar-background: #171a21;
+    --sidebar-foreground: #c7d5e0;
+    --sidebar-primary: #f59e0b;
+    --sidebar-primary-foreground: #1b2838;
+    --sidebar-accent: #2a475e;
+    --sidebar-accent-foreground: #c7d5e0;
+    --sidebar-border: #2a475e;
+    --sidebar-ring: #f59e0b;
+    --sidebar: #171a21;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
